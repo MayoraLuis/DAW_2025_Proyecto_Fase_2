@@ -1,0 +1,105 @@
+    body { min-height: 100vh; background: #f7f9fc; }
+    .login-card { max-width: 420px; margin: 6vh auto; }
+    .brand {
+      display:flex; align-items:center; gap:.6rem; justify-content:center; margin-bottom:.25rem;
+    }
+    .brand svg { width:42px; height:42px; }
+    .tagline { font-size:.95rem; color:#6c757d; text-align:center; margin-bottom:1.25rem;}
+
+    /* Colores base */
+:root {
+  --pkmn-yellow: #FFCC00;
+  --pkmn-blue: #3B4CCA;
+  --pkmn-light: #f7f9fc;
+  --pkmn-dark: #1a1a1a;
+}
+
+/* Fondo general */
+body {
+  background: linear-gradient(135deg, var(--pkmn-blue), var(--pkmn-yellow));
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Tarjeta de login */
+.login-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  border: 4px solid var(--pkmn-blue);
+}
+
+/* Encabezado */
+.brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .6rem;
+  margin-bottom: .5rem;
+}
+.brand svg {
+  width: 48px;
+  height: 48px;
+}
+.brand h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--pkmn-blue);
+  text-transform: uppercase;
+}
+
+/* Slogan */
+.tagline {
+  font-size: .95rem;
+  font-style: italic;
+  color: var(--pkmn-dark);
+  margin-bottom: 1.5rem;
+}
+
+/* Inputs */
+.form-label {
+  font-weight: 600;
+  color: var(--pkmn-blue);
+}
+.form-control {
+  border: 2px solid var(--pkmn-blue);
+  border-radius: 8px;
+}
+.form-control:focus {
+  border-color: var(--pkmn-yellow);
+  box-shadow: 0 0 6px var(--pkmn-yellow);
+}
+
+/* Botón */
+.btn-primary {
+  background: var(--pkmn-yellow);
+  border: none;
+  font-weight: 700;
+  color: var(--pkmn-dark);
+  border-radius: 8px;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+.btn-primary:hover {
+  background: #FFD633;
+  transform: translateY(-2px);
+}
+.btn-primary:active {
+  background: #E6B800;
+  transform: scale(0.98);
+}
+
+/* Texto de demo */
+.small.text-muted {
+  color: var(--pkmn-dark) !important;
+  margin-top: 1rem;
+}
+  
+
+    
