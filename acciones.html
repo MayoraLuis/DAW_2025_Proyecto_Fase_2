@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pokémon Bank - Acciones</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!--  CSS -->
+  <link rel="stylesheet" href="css/estilo.css">
+
+</head>
+<body>
+
+  <div class="container py-4">
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="bank-card p-4">
+
+          <!-- ENCABEZADO con botón de tema -->
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="text-start">
+                <img src="img/Pokémon_Bank_logo.ico" width="50" height="50" class="mb-2" alt="Pokémon Bank Logo">
+              </div>
+              <div class="text-end">
+                <button id="btnTema" class="theme-toggle-btn">🌙 Modo oscuro</button>
+              </div>
+            </div>
+
+            <div class="text-center">
+              <h1 class="h5 m-0">Pokémon Bank</h1>
+              <div class="slogan">Atrapa tus finanzas, controla tu futuro</div>
+            </div>
+          </div>
+
+          <!-- TARJETA DE DÉBITO -->
+          <div class="debit-card">
+            <div class="bank-name">Pokémon Bank</div>
+            <div class="card-number" id="cardNumber">0000 0000 0000 0000</div>
+            <div class="d-flex justify-content-between">
+              <div>
+                <small>Titular</small>
+                <div class="card-holder" id="cardHolder">Cliente</div>
+              </div>
+              <div>
+                <small>Saldo</small>
+                <div class="card-balance" id="cardBalance">$0.00</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANTALLA: MENÚ PRINCIPAL -->
+          <div id="pantalla-menu" class="pantalla activa">
+            <div class="saldo-box">
+              Cliente: <span id="nombreUsuario">-</span><br>
+              Cuenta: <span id="numeroCuenta">-</span><br>
+              Saldo actual: <span id="saldoActual">$0.00</span>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-6">
+                <button class="op-btn w-100" id="goDepositar">Depositar</button>
+              </div>
+              <div class="col-6">
+                <button class="op-btn w-100" id="goRetirar">Retirar</button>
+              </div>
+              <div class="col-6">
+                <button class="op-btn w-100" id="goPagar">Pagar servicios</button>
+              </div>
+              <div class="col-6">
+                <button class="op-btn w-100" id="btnSaldo">Consultar saldo</button>
+              </div>
+              <div class="col-12">
+                <button class="op-btn w-100" id="goGrafica">Ver gráfica</button>
+              </div>
+            </div>
+
+            <button class="logout-btn w-100" id="btnSalir">Salir</button>
+          </div>
+
+          <!-- PANTALLA: DEPÓSITO -->
+          <div id="pantalla-depositar" class="pantalla">
+            <h5 class="text-center text-primary">Depósito</h5>
+            <div class="monto-display" id="montoDeposito">0</div>
+            <div class="teclado-grid">
+              <button class="tecla-btn" data-num="1">1</button>
+              <button class="tecla-btn" data-num="2">2</button>
+              <button class="tecla-btn" data-num="3">3</button>
+              <button class="tecla-btn" data-num="4">4</button>
+              <button class="tecla-btn" data-num="5">5</button>
+              <button class="tecla-btn" data-num="6">6</button>
+              <button class="tecla-btn" data-num="7">7</button>
+              <button class="tecla-btn" data-num="8">8</button>
+              <button class="tecla-btn" data-num="9">9</button>
+              <button class="tecla-btn tecla-clear" data-clear="1">C</button>
+              <button class="tecla-btn" data-num="0">0</button>
+              <button class="tecla-btn" data-num=".">.</button>
+            </div>
+            <div class="row action-row g-2">
+              <div class="col-6">
+                <button class="btn-cancelar" data-back="menu">Cancelar</button>
+              </div>
+              <div class="col-6">
+                <button class="btn-confirmar" id="confirmDeposito">Confirmar</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANTALLA: RETIRO -->
+          <div id="pantalla-retirar" class="pantalla">
+            <h5 class="text-center text-primary">Retiro</h5>
+            <div class="monto-display" id="montoRetiro">0</div>
+            <div class="teclado-grid">
+              <button class="tecla-btn" data-num="1">1</button>
+              <button class="tecla-btn" data-num="2">2</button>
+              <button class="tecla-btn" data-num="3">3</button>
+              <button class="tecla-btn" data-num="4">4</button>
+              <button class="tecla-btn" data-num="5">5</button>
+              <button class="tecla-btn" data-num="6">6</button>
+              <button class="tecla-btn" data-num="7">7</button>
+              <button class="tecla-btn" data-num="8">8</button>
+              <button class="tecla-btn" data-num="9">9</button>
+              <button class="tecla-btn tecla-clear" data-clear="1">C</button>
+              <button class="tecla-btn" data-num="0">0</button>
+              <button class="tecla-btn" data-num=".">.</button>
+            </div>
+            <div class="row action-row g-2">
+              <div class="col-6">
+                <button class="btn-cancelar" data-back="menu">Cancelar</button>
+              </div>
+              <div class="col-6">
+                <button class="btn-confirmar" id="confirmRetiro">Confirmar</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANTALLA: PAGO -->
+          <div id="pantalla-pagar" class="pantalla">
+            <h5 class="text-center text-primary">Pago de servicios</h5>
+
+            <div class="mb-2">
+              <label class="form-label">Servicio</label>
+              <select id="tipoServicio" class="form-select">
+                <option value="Energía eléctrica">Energía eléctrica</option>
+                <option value="Internet">Internet</option>
+                <option value="Telefonía">Telefonía</option>
+                <option value="Agua potable">Agua potable</option>
+              </select>
+            </div>
+
+            <div class="monto-display" id="montoPago">0</div>
+
+            <div class="teclado-grid">
+              <button class="tecla-btn" data-num="1">1</button>
+              <button class="tecla-btn" data-num="2">2</button>
+              <button class="tecla-btn" data-num="3">3</button>
+              <button class="tecla-btn" data-num="4">4</button>
+              <button class="tecla-btn" data-num="5">5</button>
+              <button class="tecla-btn" data-num="6">6</button>
+              <button class="tecla-btn" data-num="7">7</button>
+              <button class="tecla-btn" data-num="8">8</button>
+              <button class="tecla-btn" data-num="9">9</button>
+              <button class="tecla-btn tecla-clear" data-clear="1">C</button>
+              <button class="tecla-btn" data-num="0">0</button>
+              <button class="tecla-btn" data-num=".">.</button>
+            </div>
+
+            <div class="row action-row g-2">
+              <div class="col-6">
+                <button class="btn-cancelar" data-back="menu">Cancelar</button>
+              </div>
+              <div class="col-6">
+                <button class="btn-confirmar" id="confirmPago">Confirmar</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANTALLA: COMPROBANTE -->
+          <div id="pantalla-comprobante" class="pantalla">
+            <h5 class="text-center text-primary">Comprobante de transacción</h5>
+
+            <div class="voucher-box">
+              <div>
+                <div class="voucher-label">Fecha y hora</div>
+                <div class="voucher-value" id="voucherFecha">-</div>
+              </div>
+
+              <div>
+                <div class="voucher-label">Cliente</div>
+                <div class="voucher-value" id="voucherCliente">-</div>
+              </div>
+
+              <div>
+                <div class="voucher-label">Cuenta</div>
+                <div class="voucher-value" id="voucherCuenta">-</div>
+              </div>
+
+              <div>
+                <div class="voucher-label">Transacción</div>
+                <div class="voucher-value" id="voucherTipo">-</div>
+              </div>
+
+              <div>
+                <div class="voucher-label">Detalle</div>
+                <div class="voucher-value" id="voucherDetalle">-</div>
+              </div>
+
+              <div>
+                <div class="voucher-label">Monto</div>
+                <div class="voucher-value" id="voucherMonto">-</div>
+              </div>
+
+              <div>
+                <div class="voucher-label">Saldo final</div>
+                <div class="voucher-value" id="voucherSaldo">-</div>
+              </div>
+            </div>
+
+            <div class="row g-2">
+              <div class="col-6">
+                <button class="btn-descargar" id="btnDescargarPDF">Imprimir voucher</button>
+              </div>
+              <div class="col-6">
+                <button class="btn-menu" id="btnVolverMenu">Volver al menú</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANTALLA: GRÁFICA / HISTORIAL -->
+          <div id="pantalla-grafica" class="pantalla">
+            <h5 class="text-center text-primary">Historial de Movimientos</h5>
+
+            <div class="d-flex justify-content-end align-items-start flex-wrap gap-2 mb-2">
+              <select id="filtroTipoGraf" class="form-select form-select-sm" style="max-width:140px;">
+                <option value="ALL">Todos</option>
+                <option value="DEPOSITO">Depósitos</option>
+                <option value="RETIRO">Retiros</option>
+                <option value="PAGO">Pagos</option>
+              </select>
+              <button id="btnResetGraf" class="btn btn-outline-secondary btn-sm">Reset</button>
+            </div>
+
+            <div class="grafica-card mb-3">
+              <div class="table-responsive">
+                <table class="table table-sm align-middle" id="tablaHistorial">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Fecha</th>
+                      <th>Tipo</th>
+                      <th>Detalle</th>
+                      <th class="text-end">Monto</th>
+                      <th class="text-end">Saldo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- filas dinámicas -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="grafica-card h-100">
+                  <h6 class="mb-2">Cantidad por tipo</h6>
+                  <canvas id="chartCantidad"></canvas>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="grafica-card h-100">
+                  <h6 class="mb-2">Montos totales por tipo (USD)</h6>
+                  <canvas id="chartMontos"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <button class="btn-volver-graph w-100" id="btnVolverDelGrafico">Volver al menú</button>
+            </div>
+          </div>
+
+        </div> 
+      </div>
+    </div>
+  </div>
+
+
+  <script src="Js/acciones.js"></script>
+</body>
+</html>
